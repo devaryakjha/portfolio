@@ -1,5 +1,6 @@
 ---
 name: Matty
+seoTitle: Matty — Native Mattermost Client Built in Rust
 short: Mattermost, without the wait.
 description: 'A fast, native Mattermost client for macOS, Linux, Windows, and the web, written in Rust on GPUI. One process, no browser engine inside.'
 category: Chat client
