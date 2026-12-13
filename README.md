@@ -93,3 +93,21 @@ The home page shows the calendar and the releases; a project page shows its
 latest release beside the source link. Ordinary builds stay offline and use the
 committed snapshot; the publish job refreshes it. This is a deployment-time
 snapshot, not a live feed.
+
+## Project actions
+
+In Cloudflare HTTP Analytics, filter by path or look under Top paths.
+For Matty and gpuicn only, compare the request count for
+`/actions/matty-view.txt` with `/actions/matty-visit.txt`,
+`/actions/matty-source.txt` and `/actions/matty-release.txt`.
+Use `gpuicn` in place of `matty` for the other page. Visit counts clicks on
+the main project link, including the Matty demo. These are aggregate requests.
+They can include repeats and miss blocked requests. They cannot show unique
+visitors, installs or whether a particular search led to a click.
+
+Open https://aryak.dev/projects/matty/#exclude-me once per browser profile
+to skip these requests on both projects. Use `#include-me` to reset.
+The preference stays in local storage. No identifier, cookies, referrer or
+link destination accompanies these requests. Do Not Track, Global Privacy
+Control and automated browsers skip them. Normal Cloudflare traffic totals
+and Search Console remain independent.

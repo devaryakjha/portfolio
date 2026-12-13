@@ -181,3 +181,47 @@ for (const { slug } of drafts) assert.ok(!sitemap.includes(`/projects/${slug}/<`
 assert.equal((sitemap.match(/<lastmod>/g) || []).length, (sitemap.match(/<loc>/g) || []).length, 'Every sitemap URL has lastmod');
 assert.ok(!home.includes('bench-feed') && !home.includes('grid-ticker'), 'Removed home sections stay removed');
 console.log(`Checked ${pages.length} pages, local links/assets, canonical URLs, sitemap, social previews, and ${work.length} project artworks.`);
+
+// Exercise the actual click handler without sending requests during tests.
+{
+  const events = {};
+  const requests = [];
+  const storage = new Map();
+  const location = { hostname: 'aryak.dev', pathname: '/projects/matty/', hash: '' };
+  const navigator = {};
+  const addEventListener = (name, fn) => { events[name] = fn; };
+  vm.runInNewContext(fs.readFileSync('src/scripts/project-actions.js', 'utf8'), {
+    location, navigator, addEventListener, document: { addEventListener },
+    localStorage: {
+      getItem: key => storage.get(key),
+      setItem: (key, value) => storage.set(key, value),
+      removeItem: key => storage.delete(key),
+    },
+    fetch: async (url, opts) => requests.push({ url, opts }),
+  });
+  const click = action => events.click({ isTrusted: true, button: 0, target: { closest: () => ({ dataset: { action } }) } });
+  events.pageshow();
+  click('visit');
+  click('source');
+  click('not-allowed');
+  location.hash = '#exclude-me';
+  events.hashchange();
+  location.pathname = '/projects/gpuicn/';
+  location.hash = '';
+  events.pageshow();
+  click('visit');
+  location.hash = '#include-me';
+  events.hashchange();
+  location.hash = '';
+  click('release');
+  navigator.globalPrivacyControl = true;
+  click('source');
+  assert.deepEqual(requests.map(r => r.url), [
+    '/actions/matty-view.txt', '/actions/matty-visit.txt', '/actions/matty-source.txt', '/actions/gpuicn-release.txt',
+  ]);
+  for (const { url, opts } of requests) {
+    assert.equal(opts.credentials, 'omit');
+    assert.equal(opts.referrerPolicy, 'no-referrer');
+    assert.ok(fs.existsSync(path.join(root, url)));
+  }
+}
