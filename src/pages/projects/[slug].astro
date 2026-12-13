@@ -9,7 +9,7 @@ import { site, person } from '../../data/site';
 import { latestRelease, formatDate } from '../../data/activity';
 export function getStaticPaths() { return work.map(project=>({params:{slug:project.slug},props:{project}})); }
 const { project: p } = Astro.props;
-const pageUrl = `${site.url}/projects/${p.slug}`;
+const pageUrl = `${site.url}/projects/${p.slug}/`;
 // Licenses as published in each repository's LICENSE file; unknown projects omit the field.
 const licenses: Record<string, string> = { 'oore-build': 'MIT', chek: 'AGPL-3.0-only', matty: 'MIT', tagflow: 'MIT', gpuicn: 'MIT', anpec: 'MIT', seisei: 'MIT' };
 // Shipped apps are applications; the rest are libraries and packages people build with.

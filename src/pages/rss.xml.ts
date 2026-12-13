@@ -16,12 +16,12 @@ export const GET: APIRoute = async () => {
     title: site.name,
     description: site.description,
     site: site.url,
-    trailingSlash: false,
+    trailingSlash: true,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.date,
-      link: `/blog/${post.id}`,
+      link: `/blog/${post.id}/`,
       content: sanitizeHtml(parser.render(post.body ?? ""), {
         allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "figure", "figcaption"]),
         allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, img: ["src", "alt", "width", "height"] },

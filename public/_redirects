@@ -12,5 +12,8 @@
 /api/varanasi https://varanasi-backend.vercel.app/ 308
 /api/varanasi/* https://varanasi-backend.vercel.app/:splat 308
 
-/blog/hello-world /blog 301
+/blog/hello-world /blog/ 301
+/blog/hello-world/ /blog/ 301
+/projects/bonsai https://karyalabs.dev/bonsai/ 301
+/projects/bonsai/ https://karyalabs.dev/bonsai/ 301
 /projects/seisei / 301

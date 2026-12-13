@@ -12,6 +12,9 @@ const work = readProjects();
 const drafts = readProjects({ includeDrafts: true }).filter(project => project.draft);
 const posts = fs.readdirSync('src/content/blog').filter(file => file.endsWith('.md'));
 assert.equal(pages.length, 4 + posts.length + work.length, 'Home, about, projects, writing, posts, and 404');
+const routes = pages.filter(page => page.endsWith('index.html')).map(page => '/' + page.slice(0, -10));
+const locations = [...fs.readFileSync(path.join(root, 'sitemap-0.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)];
+assert.deepEqual(locations.map(match => match[1]).sort(), routes.map(route => 'https://aryak.dev' + route).sort());
 const socialImages = new Set();
 for (const slug of ['oore-build', 'chek', 'matty', 'tagflow', 'gpuicn', 'anpec', 'seisei']) {
   if (!work.some(project => project.slug === slug)) continue;
@@ -22,6 +25,15 @@ for (const page of pages) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${page}: one heading`);
   assert.ok(html.includes('rel="canonical"'), `${page}: canonical URL`);
+  if (page.endsWith('index.html')) {
+    const expected = 'https://aryak.dev/' + page.slice(0, -10);
+    assert.equal(html.match(/rel="canonical" href="([^"]+)"/)?.[1], expected, page);
+    assert.equal(html.match(/property="og:url" content="([^"]+)"/)?.[1], expected, page);
+  }
+  for (const [, href] of html.matchAll(/<a\s[^>]*href="([^"]+)"/g)) {
+    const url = new URL(href, 'https://aryak.dev/' + page);
+    if (url.origin === 'https://aryak.dev') assert.ok(!routes.includes(url.pathname + '/'), page + ' links to ' + href);
+  }
   const og = html.match(/property="og:image" content="([^"]+)"/)?.[1];
   const twitter = html.match(/name="twitter:image" content="([^"]+)"/)?.[1];
   assert.ok(og?.startsWith('https://aryak.dev/'), `${page}: absolute social image URL`);
@@ -50,7 +62,7 @@ const profile = readSchema(about);
 assert.equal(profile['@type'], 'ProfilePage');
 assert.equal(profile.mainEntity.name, 'Aryakumar Jha');
 assert.deepEqual(profile.mainEntity.alternateName, ['Arya Jha', 'Arya Kumar Jha', 'devaryakjha']);
-assert.equal(profile.mainEntity.url, 'https://aryak.dev/about');
+assert.equal(profile.mainEntity.url, 'https://aryak.dev/about/');
 assert.deepEqual(profile.mainEntity.knowsAbout, ['Flutter', 'Dart', 'Swift', 'Rust', 'iOS', 'Go']);
 for (const page of pages.filter(p => /^blog\/.+\/index.html$/.test(p))) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
@@ -81,13 +93,13 @@ for (const project of work) {
 const postSlugs = posts.map(file => file.slice(0, -3));
 assert.ok(home.includes('rel="alternate" type="application/rss+xml"'), 'RSS feed is advertised');
 const rss = fs.readFileSync(path.join(root, 'rss.xml'), 'utf8');
-for (const slug of postSlugs) assert.ok(rss.includes(`<link>https://aryak.dev/blog/${slug}</link>`), `RSS lists ${slug}`);
+for (const slug of postSlugs) assert.ok(rss.includes(`<link>https://aryak.dev/blog/${slug}/</link>`), `RSS lists ${slug}`);
 assert.equal((rss.match(/<content:encoded>/g) || []).length, postSlugs.length, 'RSS carries full posts');
 assert.ok(!/(?:src|href)=&quot;\//.test(rss), 'RSS links are absolute');
 const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
 assert.ok(llms.startsWith('# Aryakumar Jha\n'));
-for (const project of work) assert.ok(llms.includes(`(https://aryak.dev/projects/${project.slug})`), `llms.txt lists ${project.slug}`);
-for (const slug of postSlugs) assert.ok(llms.includes(`(https://aryak.dev/blog/${slug})`), `llms.txt lists ${slug}`);
+for (const project of work) assert.ok(llms.includes(`(https://aryak.dev/projects/${project.slug}/)`), `llms.txt lists ${project.slug}`);
+for (const slug of postSlugs) assert.ok(llms.includes(`(https://aryak.dev/blog/${slug}/)`), `llms.txt lists ${slug}`);
 for (const { slug } of drafts) {
   // Drafts are unlisted everywhere: no page, card, social image, feed or sitemap entry.
   assert.ok(!fs.existsSync(path.join(root, 'projects', slug)), `${slug}: draft has no page or social image`);
@@ -95,7 +107,7 @@ for (const { slug } of drafts) {
 }
 const headers = fs.readFileSync(path.join(root, '_headers'), 'utf8');
 assert.ok(headers.includes('/_astro/*') && headers.includes('immutable') && headers.includes('X-Content-Type-Options: nosniff'), 'Pages headers');
-assert.ok(fs.readFileSync(path.join(root, 'sitemap-0.xml'), 'utf8').includes('https://aryak.dev/about'));
+assert.ok(fs.readFileSync(path.join(root, 'sitemap-0.xml'), 'utf8').includes('https://aryak.dev/about/'));
 // Exercise the real theme script with system preferences and unavailable storage.
 const themeScript = fs.readFileSync('src/scripts/theme.js', 'utf8');
 for (const [saved, dark, blocked, expected] of [[null, false, false, 'light'], [null, true, false, 'dark'], ['light', true, false, 'light'], ['dark', false, false, 'dark'], ['invalid', false, false, 'light'], [null, true, true, 'dark']]) {
@@ -165,7 +177,7 @@ for (const day of activity.days) {
   assert.ok(home.replaceAll("Sept", "Sep").includes(`data-detail="${date.replace("Sept", "Sep")} · ${day.count} contribution${day.count === 1 ? '' : 's'}"`));
 }
 const sitemap = fs.readFileSync(path.join(root, 'sitemap-0.xml'), 'utf8');
-for (const { slug } of drafts) assert.ok(!sitemap.includes(`/projects/${slug}<`) && !home.includes(`/projects/${slug}"`), `${slug}: draft stays out of the sitemap and home grid`);
+for (const { slug } of drafts) assert.ok(!sitemap.includes(`/projects/${slug}/<`) && !home.includes(`/projects/${slug}/"`), `${slug}: draft stays out of the sitemap and home grid`);
 assert.equal((sitemap.match(/<lastmod>/g) || []).length, (sitemap.match(/<loc>/g) || []).length, 'Every sitemap URL has lastmod');
 assert.ok(!home.includes('bench-feed') && !home.includes('grid-ticker'), 'Removed home sections stay removed');
 console.log(`Checked ${pages.length} pages, local links/assets, canonical URLs, sitemap, social previews, and ${work.length} project artworks.`);
