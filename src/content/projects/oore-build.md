@@ -6,7 +6,7 @@ category: Build infrastructure
 language: Rust / TypeScript
 state: Public alpha
 href: 'https://oore.build'
-source: 'https://github.com/oore-ci/oore.build'
+source: 'https://github.com/oore-ci/oore'
 problem: 'Mobile release pipelines often become fragmented: build logic in one place, signing in another, and distribution as a separate workflow.'
 solution: 'Oore CI centralizes build orchestration, signing workflows, and internal artifact delivery into one self-hosted system designed for Flutter mobile teams.'
 highlights:
