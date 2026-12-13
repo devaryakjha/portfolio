@@ -61,7 +61,10 @@ const story = stories[project.slug];
     </div>
     <p class="note">{step.note}</p>
   </figure>)}
-  <div class="ending"><h2>Where things stand.</h2><p>{story.closing}</p><a class="grid-button" href={project.href}>Explore {project.name} ↗</a><a class="source" href={project.source}>Read the source ↗</a></div>
+  <div class="ending"><h2>Where things stand.</h2><p>{story.closing}</p>
+    {project.slug === 'matty' && <p><a href="/blog/matty-native-mattermost-rust-gpui/">How Matty sends a message when you’re offline →</a></p>}
+    {project.slug === 'gpuicn' && <p><a href="/blog/gpuicn-shadcn-ui-rust-gpui/">How to edit a GPUI component in your Rust app →</a></p>}
+    <a class="grid-button" href={project.href}>Explore {project.name} ↗</a><a class="source" href={project.source}>Read the source ↗</a></div>
 </section>}
 <style>
   .project-story { margin: 60px 0; }
