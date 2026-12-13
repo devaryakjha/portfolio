@@ -7,10 +7,10 @@ export const site = {
 
 export const person = {
   '@type': 'Person',
-  '@id': `${site.url}/about#person`,
+  '@id': `${site.url}/about/#person`,
   name: site.name,
   alternateName: ['Arya Jha', 'Arya Kumar Jha', 'devaryakjha'],
-  url: `${site.url}/about`,
+  url: `${site.url}/about/`,
   jobTitle: 'Software Engineer',
   description: 'Software engineer at Zerodha in Bangalore, working with Flutter, Dart, Rust, and Go.',
   worksFor: { '@type': 'Organization', name: 'Zerodha', url: 'https://zerodha.com' },

@@ -62,7 +62,7 @@ Then choose:
 
 Docs:
 
-- [Public alpha guide](https://docs.oore.build/getting-started/public-alpha)
+- [Current getting started guide](https://docs.oore.build/start)
 - [Oore CI docs](https://docs.oore.build)
 
 ## If this helps you, I’d love your help too

@@ -19,7 +19,7 @@ const postDates = new Map(
 
 export default defineConfig({
   site: "https://aryak.dev",
-  trailingSlash: "never",
+  trailingSlash: "always",
   integrations: [
     sitemap({
       serialize(item) {
