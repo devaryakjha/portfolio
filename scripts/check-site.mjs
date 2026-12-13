@@ -72,7 +72,10 @@ for (const project of work) {
   assert.equal(schema.author['@id'], profile.mainEntity['@id']);
   if (schema['@type'] === 'SoftwareSourceCode') assert.equal(schema.codeRepository, project.source);
   assert.deepEqual(breadcrumbs.itemListElement.map(item => item.name), ['Home', 'Work', project.name]);
-  assert.ok(html.includes(`<title>${project.name}: `), `${project.slug}: descriptive title`);
+  const title = project.seoTitle ?? `${project.name}: ${project.short.replace(/\.$/, '')} — Aryakumar Jha`;
+  assert.ok(html.includes(`<title>${title}</title>`), `${project.slug}: descriptive title`);
+  assert.ok(html.includes(`<p class="case-summary">${project.short}</p>`), `${project.slug}: visible tagline`);
+  assert.equal(schema.url, project.href);
 }
 // Feeds and discovery files.
 const postSlugs = posts.map(file => file.slice(0, -3));
