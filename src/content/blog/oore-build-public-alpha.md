@@ -79,7 +79,7 @@ If you try it, feedback on any of these would be super helpful:
 
 You can open an issue here:
 
-- [GitHub Issues](https://github.com/devaryakjha/oore.build/issues)
+- [GitHub Issues](https://github.com/oore-ci/oore/issues)
 
 Or just email me directly:
 
