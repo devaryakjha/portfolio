@@ -13,9 +13,9 @@
     "check": "bun scripts/check-site.mjs && bun scripts/check-sticker.mjs && bunx tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.3.1",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.2",
     "astro-expressive-code": "^0.44.2",
     "gray-matter": "^4.0.3",
     "markdown-it": "^15.0.3",
