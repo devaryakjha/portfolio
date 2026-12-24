@@ -169,7 +169,7 @@ fn tagflow(p: vec2f, t: f32) -> f32 {
     let s = ease((ph - 0.05 - fi * 0.04) / 0.32) * (1.0 - ease((ph - 0.8 - fi * 0.015) / 0.15));
     let drift = vec2f(sin(t * 0.7 + fi * 2.1), cos(t * 0.6 + fi * 1.7)) * 0.05;
     let angle = 6.2831 * (fi / 7.0 + 0.1 * h1(fi + 11.0));
-    let loose = c * 0.5 + vec2f(cos(angle) * 1.15, sin(angle) * 0.62) + drift;
+    let loose = c * 0.45 + vec2f(cos(angle) * 0.9, sin(angle) * 0.6) + drift;
     let center = mix(loose, c, s);
     let size = mix(b * 0.8, b, s);
     let q = rot(p - center - vec2f(0.0, 0.07), mix(-0.3 + 0.6 * h1(fi + 9.0), 0.0, s));
@@ -183,7 +183,7 @@ fn tagflow(p: vec2f, t: f32) -> f32 {
 
 // gpuicn: a small set of controls, each one used in turn.
 fn gpuicn(p0: vec2f, t: f32) -> f32 {
-  let p = (p0 - vec2f(0.0, 0.08)) / 1.3;
+  let p = (p0 - vec2f(0.0, 0.08)) / 1.2;
   let period = 1.6;
   let k = t / period;
   let turn = i32(floor(k) % 4.0);
