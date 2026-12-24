@@ -1,165 +1,26 @@
 ---
+import fs from 'node:fs';
 type Props = { kind: string; name?: string };
 const { kind, name = kind } = Astro.props;
-const custom = !['oore-build', 'chek', 'matty', 'tagflow', 'gpuicn', 'anpec', 'seisei'].includes(kind);
+// Taglines shown under each field; the field itself is drawn by artwork-motion.js.
+const captions: Record<string, { label: string; line: string }> = {
+  'oore-build': { label: 'Oore CI', line: 'Build. Sign. Share privately.' },
+  chek: { label: 'Chek', line: 'Just one more chapter.' },
+  matty: { label: 'Matty', line: 'Mattermost, without the wait.' },
+  tagflow: { label: 'Tagflow', line: 'HTML → native widgets' },
+  gpuicn: { label: 'gpuicn', line: 'Native UI. Source included.' },
+  anpec: { label: 'Anpec', line: 'Know the hardware.' },
+  seisei: { label: 'Seisei', line: 'A contract for AI output.' },
+};
+const caption = captions[kind] ?? { label: name, line: 'Project' };
+const poster = fs.existsSync(`public/artwork/${kind}-light.webp`) ? `/artwork/${kind}` : undefined;
 ---
-<div class:list={['art', 'art-grid', 'grid-artwork', `grid-artwork-${kind}`]} data-artwork={kind} aria-hidden="true">
-  {custom && <>
-    <svg viewBox="0 0 400 270" fill="none">
-      <rect x="58" y="55" width="284" height="160" rx="6" class="art-paper" />
-      <path d="M58 91h284M78 74h12m10 0h12m10 0h12M88 125h178M88 150h221M88 175h145" class="art-wire" stroke-width="2" stroke-linecap="round" />
-    </svg>
-    <div class="grid-art-caption"><span>{name}</span><span>Project</span></div>
+<div class:list={['grid-artwork', `grid-artwork-${kind}`]} data-artwork={kind} aria-hidden="true">
+  {poster && <>
+    <img class="art-poster art-poster-light" src={`${poster}-light.webp`} alt="" width="918" height="270" loading="lazy" decoding="async" />
+    <img class="art-poster art-poster-dark" src={`${poster}-dark.webp`} alt="" width="918" height="270" loading="lazy" decoding="async" />
   </>}
-  {kind === 'oore-build' && <>
-    <svg class="oore-stack" viewBox="0 0 400 270" fill="none">
-      <g class="oore-stack-intro art-motion">
-        <g class="oore-stack-ios">
-          <rect x="107" y="60" width="166" height="126" rx="10" class="oore-paper"/>
-          <text x="123" y="83" class="oore-type">iOS</text>
-          <path d="M125 100h44m-44 8h69" class="oore-rule"/>
-          <text x="123" y="165" class="oore-small">app.ipa</text>
-        </g>
-        <g class="oore-stack-android">
-          <rect x="128" y="68" width="166" height="126" rx="10" class="oore-paper"/>
-          <text x="240" y="91" class="oore-type">Android</text>
-          <path d="M223 108h53m-37 8h37" class="oore-rule"/>
-          <text x="227" y="173" class="oore-small">app.apk</text>
-        </g>
-        <g class="oore-stack-front">
-          <rect x="111" y="88" width="178" height="126" rx="10" class="oore-paper"/>
-          <image href="/grid/oore.svg" x="126" y="102" width="22" height="22" class="oore-mark"/>
-          <text x="158" y="117" class="oore-type">Release ready</text>
-          <path d="M127 137h146" class="oore-rule"/>
-          <g class="oore-small"><text x="127" y="158">Built on your Mac</text><text x="127" y="196">Private team link</text></g>
-          <g class="oore-stamp"><circle cx="261" cy="156" r="12" class="oore-solid"/><path d="m256 156 3.5 3.5 6-7" class="oore-reverse" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <path d="M258 190h13m-5-5 5 5-5 5" class="oore-arrow oore-line" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>
-    <div class="grid-art-caption"><span>Oore CI</span><span>Build. Sign. Share privately.</span></div>
-  </>}
-  {kind === 'chek' && <>
-    <svg class="chek-reader" viewBox="0 0 400 270" fill="none">
-      <g class="chek-book art-piece">
-        <path d="M44 84q37-9 74 0v118q-37-9-74 0z" class="art-paper"/>
-        <path d="M118 84q37-9 74 0v118q-37-9-74 0z" class="art-paper"/>
-        <path d="M56 104h50M56 116h50M56 128h42M56 148h50M56 160h50M56 172h34M130 104h50M130 116h50M130 128h50M130 140h38" class="art-wire"/>
-        <text x="56" y="194" class="art-small">EPUB</text>
-      </g>
-      <path class="chek-sync" d="M312 134h22" stroke="light-dark(#a3a29e,#666)" stroke-dasharray="3 3"/>
-      <circle class="chek-sync-dot art-piece" cx="314" cy="134" r="2.5" fill="light-dark(#41403d,#ddd)"/>
-      <g><rect x="336" y="112" width="44" height="44" rx="4" class="art-paper"/><path d="M344 124h28M344 134h28M344 144h28" class="art-wire"/><text x="358" y="172" text-anchor="middle" class="art-small">server</text></g>
-      <rect x="200" y="24" width="112" height="208" rx="16" fill="light-dark(#efeeeb,#121212)" stroke="light-dark(#686763,#777)"/>
-      <rect x="207" y="31" width="98" height="194" rx="10" fill="light-dark(#faf9f6,#191919)" stroke="light-dark(#d3d2ce,#303030)"/>
-      <path d="M241 39h30" stroke="light-dark(#777,#666)" stroke-linecap="round"/>
-      <g stroke="light-dark(#a3a29e,#555)">
-        <rect class="chek-panel chek-panel-a" x="214" y="52" width="84" height="50" rx="2"/>
-        <rect class="chek-panel chek-panel-b" x="214" y="108" width="40" height="58" rx="2"/>
-        <rect class="chek-panel chek-panel-c" x="258" y="108" width="40" height="58" rx="2"/>
-        <rect class="chek-panel chek-panel-d" x="214" y="172" width="84" height="30" rx="2"/>
-      </g>
-      <path d="M226 92q12-14 24-4t26-6M222 154l10-16 8 10 8-6M266 154l10-20 12 20M228 192q30-10 60 0" stroke="light-dark(#c4c3bf,#444)"/>
-      <path d="M214 214h84" stroke="light-dark(#d3d2ce,#333)" stroke-width="3" stroke-linecap="round"/>
-      <path class="chek-progress art-piece" d="M214 214h84" stroke="light-dark(#41403d,#ddd)" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    <div class="grid-art-caption"><span class="art-brand"><img src="/grid/chek.svg" width="24" height="24" alt="" />Chek</span><span>Just one more chapter.</span></div>
-  </>}
-  {kind === 'matty' && <>
-    <svg class="matty-window" viewBox="0 0 400 270" fill="none">
-      <rect x="40" y="36" width="320" height="196" rx="6" fill="light-dark(#faf9f6, #141414)" stroke="light-dark(#a3a29e, #555)" />
-      <path d="M128 36v196M128 64h232" stroke="light-dark(#cdccc8, #393939)" />
-      <text x="142" y="55" class="art-type"># general</text>
-      <g class="art-small"><text x="52" y="58">Unreads</text><text x="52" y="76">Threads</text></g>
-      <path d="M52 92h64" stroke="light-dark(#d3d2ce, #333)" />
-      <rect x="46" y="119" width="76" height="16" rx="3" class="art-highlight" />
-      <g class="art-small"><text x="52" y="110">design</text><text x="52" y="130">general</text><text x="52" y="150">town-square</text><text x="52" y="170">random</text><text x="52" y="190">gpui</text></g>
-      <circle cx="117" cy="147" r="2.5" class="art-ink" />
-      <g class="matty-post art-piece"><circle cx="152" cy="86" r="7" class="art-highlight" /><path d="M166 82h42M166 92h120" stroke="light-dark(#a3a29e, #666)" stroke-width="2" stroke-linecap="round" /></g>
-      <g class="matty-post art-piece"><circle cx="152" cy="118" r="7" class="art-highlight" /><path d="M166 114h36M166 124h150" stroke="light-dark(#a3a29e, #666)" stroke-width="2" stroke-linecap="round" /></g>
-      <rect x="140" y="204" width="208" height="18" rx="4" stroke="light-dark(#a3a29e, #555)" />
-      <text x="148" y="216" class="art-small">Message #general</text>
-      <rect class="matty-peek art-piece" x="46" y="139" width="76" height="16" rx="3" fill="none" stroke="light-dark(#777, #666)" />
-      <g class="matty-peek art-piece">
-        <rect x="132" y="128" width="132" height="66" rx="5" fill="light-dark(#fff, #1b1b1b)" stroke="light-dark(#777, #666)" />
-        <text x="142" y="145" class="art-type"># town-square</text>
-        <path d="M142 156h88M142 167h64" stroke="light-dark(#a3a29e, #666)" stroke-width="2" stroke-linecap="round" />
-        <rect x="216" y="176" width="40" height="12" rx="3" class="art-ink" />
-        <text x="236" y="185" text-anchor="middle" fill="light-dark(#faf9f6, #141414)" font-family="monospace" font-size="7">Open</text>
-      </g>
-    </svg>
-    <div class="grid-art-caption"><span class="art-brand"><img src="/grid/matty.svg" width="24" height="24" alt="" />Matty</span><span>Mattermost, without the wait.</span></div>
-  </>}
-  {kind === 'tagflow' && <>
-    <svg class="tagflow-document" viewBox="0 0 400 270" fill="none">
-      <g class="tagflow-source art-piece"><path d="M46 77h106v117H46z" fill="light-dark(#f1f0ed, #101010)" stroke="light-dark(#bbb, #454545)" />
-      <path d="M57 63h106v117" stroke="light-dark(#d7d6d2, #2d2d2d)" />
-      <g fill="light-dark(#53524e, #aaa)" font-family="monospace" font-size="11"><text x="62" y="102">&lt;article&gt;</text><text x="69" y="128">&lt;h1&gt;</text><text x="69" y="150">&lt;p&gt;</text><text x="62" y="175">&lt;/article&gt;</text></g></g>
-      <path d="M164 137h38m-5-4 5 4-5 4" stroke="light-dark(#53524e, #aaa)" />
-      <rect x="216" y="55" width="139" height="160" rx="5" fill="light-dark(#fff, #1b1b1b)" stroke="light-dark(#777, #666)" />
-      <rect x="227" y="67" width="116" height="6" fill="light-dark(#e6e5e1, #292929)" />
-      <g class="tagflow-heading art-piece"><rect x="225" y="89" width="119" height="32" rx="3" class="art-highlight"/><text x="231" y="113" fill="light-dark(#292825, #ddd)" font-size="16" font-family="Arial,sans-serif">Hello, Flutter.</text></g>
-      <g class="tagflow-paragraph art-piece"><path d="M231 130h105M231 140h105M231 150h73" stroke="light-dark(#777, #666)" stroke-width="2" /></g>
-      <g class="tagflow-media art-piece"><rect x="231" y="171" width="30" height="25" rx="3" stroke="light-dark(#a3a29e, #555)" /><rect x="269" y="171" width="67" height="25" rx="3" stroke="light-dark(#a3a29e, #555)" /></g>
-    </svg>
-    <div class="grid-art-caption"><span class="art-brand"><img src="/grid/tagflow.svg" width="24" height="24" alt="" />Tagflow</span><span>HTML → native widgets</span></div>
-  </>}
-  {kind === 'gpuicn' && <>
-    <svg viewBox="0 0 400 270" fill="none">
-      <rect x="48" y="40" width="304" height="188" rx="6" fill="light-dark(#faf9f6, #141414)" stroke="light-dark(#a3a29e, #555)" />
-      <path d="M48 69h304" stroke="light-dark(#cdccc8, #393939)" />
-      <g fill="light-dark(#777, #666)"><circle cx="62" cy="55" r="3" /><circle cx="74" cy="55" r="3" /><circle cx="86" cy="55" r="3" /></g>
-      <text x="332" y="58" text-anchor="end" fill="light-dark(#62615d, #888)" font-family="monospace" font-size="9">components.rs</text>
-      <g class="gpuicn-button art-piece"><rect x="69" y="90" width="119" height="33" rx="5" fill="light-dark(#292825, #ddd)" />
-      <text x="128" y="111" text-anchor="middle" fill="light-dark(#faf9f6, #141414)" font-family="monospace" font-size="11">Button</text></g>
-      <rect x="209" y="94" width="40" height="23" rx="12" fill="light-dark(#53524e, #aaa)" />
-      <circle class="gpuicn-switch art-piece" cx="237" cy="105.5" r="8" fill="light-dark(#faf9f6, #141414)" />
-      <rect x="272" y="96" width="19" height="19" rx="3" stroke="light-dark(#53524e, #aaa)" />
-      <path class="gpuicn-check art-piece" d="m276 105 4 4 7-8" stroke="light-dark(#292825, #ddd)" />
-      <rect x="69" y="140" width="262" height="29" rx="4" stroke="light-dark(#a3a29e, #555)" />
-      <text x="81" y="159" fill="light-dark(#62615d, #888)" font-family="monospace" font-size="10">Make it your own</text>
-      <path d="M69 198h119" stroke="light-dark(#c1c0bc, #444)" stroke-width="3" stroke-linecap="round" />
-      <path class="gpuicn-slider-fill art-piece" d="M69 198h73" stroke="light-dark(#41403d, #bbb)" stroke-width="3" stroke-linecap="round" />
-      <circle class="gpuicn-slider-thumb art-piece" cx="142" cy="198" r="6" fill="light-dark(#292825, #ddd)" />
-      <rect x="209" y="185" width="122" height="25" rx="4" stroke="light-dark(#a3a29e, #555)" />
-      <text x="270" y="201" text-anchor="middle" fill="light-dark(#53524e, #aaa)" font-family="monospace" font-size="10">Rust / GPUI</text>
-    </svg>
-    <div class="grid-art-caption"><span>gpuicn</span><span>Native UI. Source included.</span></div>
-  </>}
-  {kind === 'anpec' && <>
-    <svg class="anpec-device" viewBox="0 0 400 270" fill="none">
-      <rect x="68" y="28" width="113" height="208" rx="16" fill="light-dark(#efeeeb, #121212)" stroke="light-dark(#686763, #777)" />
-      <rect x="75" y="35" width="99" height="193" rx="10" stroke="light-dark(#d3d2ce, #303030)" />
-      <path d="M110 43h29M111 218h28" stroke="light-dark(#777, #666)" stroke-linecap="round" />
-      <rect x="102" y="99" width="46" height="49" rx="2" stroke="light-dark(#41403d, #bbb)" /><rect x="111" y="108" width="28" height="31" stroke="light-dark(#a3a29e, #555)" />
-      {[0,1,2,3].map(i=><g stroke="light-dark(#686763, #777)"><path d={`M${111+i*9} 91v8M${111+i*9} 148v8M94 ${108+i*10}h8M148 ${108+i*10}h8`} /></g>)}
-      <path class="anpec-scan art-piece" d="M91 91h67" stroke="light-dark(#41403d,#ddd)" stroke-width="2"/>
-      <text x="124" y="190" text-anchor="middle" class="art-small">classify()</text>
-      <rect class="anpec-result art-piece art-highlight" x="233" y="161" width="87" height="46" rx="5"/>
-      <path d="M181 126h30m0-59v117M211 67h21M211 125h21M211 184h21" stroke="light-dark(#a3a29e, #505050)" />
-      <g font-size="10" font-family="monospace" fill="light-dark(#53524e, #aaa)"><text x="242" y="60">low</text><text x="242" y="118">average</text><text x="242" y="177">high</text></g>
-      <g fill="light-dark(#686763, #777)"><rect x="242" y="72" width="19" height="10" /><rect x="242" y="130" width="19" height="10" /><rect x="266" y="130" width="19" height="10" /><rect x="242" y="189" width="19" height="10" /><rect x="266" y="189" width="19" height="10" /><rect x="290" y="189" width="19" height="10" /></g>
-    </svg>
-    <div class="grid-art-caption"><span>Anpec</span><span>Know the hardware.</span></div>
-  </>}
-  {kind === 'seisei' && <>
-    <svg class="seisei-contract" viewBox="0 0 400 270" fill="none">
-      <g class="art-small">
-        <g class="seisei-field-a art-piece"><rect x="25" y="90" width="84" height="25" rx="3" class="art-paper"/><text x="34" y="106">name: ...</text></g>
-        <g class="seisei-field-b art-piece"><rect x="25" y="121" width="84" height="25" rx="3" class="art-paper"/><text x="34" y="137">id: ...</text></g>
-        <g class="seisei-field-c art-piece"><rect x="25" y="152" width="84" height="25" rx="3" class="art-paper"/><text x="34" y="168">tags: ...</text></g>
-      </g>
-      <rect x="127" y="65" width="113" height="131" rx="3" fill="light-dark(#faf9f6, #151515)" stroke="light-dark(#686763, #777)" />
-      <path d="M141 55h111v131" stroke="light-dark(#d3d2ce, #333)" />
-      <text x="144" y="145" fill="light-dark(#292825, #ddd)" font-size="46" font-family="monospace" letter-spacing="-7">{'{T}'}</text>
-      <text x="144" y="182" fill="light-dark(#686763, #777)" font-size="9" font-family="monospace">schema</text>
-      <path d="M241 130h35m-5-4 5 4-5 4" stroke="light-dark(#5f5e5a, #999)" />
-      <g class="seisei-result art-piece"><rect x="287" y="99" width="77" height="62" rx="3" stroke="light-dark(#62615d, #888)" />
-      <path d="m300 122 5 5 9-11M320 122h29M300 141h49" stroke="light-dark(#53524e, #aaa)" /></g>
-      <g font-size="9" font-family="monospace" fill="light-dark(#62615d, #888)"><text x="26" y="221">model output</text><text x="288" y="183">typed data</text></g>
-    </svg>
-    <div class="grid-art-caption"><span>Seisei</span><span>A contract for AI output.</span></div>
-  </>}
+  <div class="grid-art-caption"><span>{caption.label}</span><span>{caption.line}</span></div>
 </div>
 
 <script>
