@@ -109,18 +109,17 @@ img,svg { max-width: 100%; display: block; }
 .case-body section p,.case-body ul { font-size: 16px; line-height: 1.85; color: light-dark(#686763, #777); margin: 0; }
 .case-body ul { padding-left: 20px; }
 .grid .journal,.grid .case-study { max-width: 1200px; margin-inline: auto; padding-inline: 4.5%; }
-.grid .journal-header { border-left: 2px solid light-dark(#1c1b19, #eee); padding-left: 30px; }
-.grid .journal-header h1 { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: clamp(40px,6vw,85px); letter-spacing: -5px; }
+.grid .journal-header h1 { font-size: clamp(44px,5.3vw,80px); letter-spacing: -.07em; line-height: 1.04; }
 .grid .journal-list { border-color: light-dark(#a3a29e, #555); }
 .grid .journal-list > a { border-color: light-dark(#d3d2ce, #333); grid-template-columns: 180px 1fr auto; }
 .grid .journal-list h2 { font-size: 28px; }
 .grid .reading-page { max-width: 850px; border-inline: 1px solid light-dark(#d3d2ce, #333); padding: 40px 50px; margin-top: 0; }
 .grid .reading-header { border-bottom: 1px solid light-dark(#d3d2ce, #333); padding-bottom: 35px; }
-.grid .reading-header h1 { font: 400 clamp(35px,5vw,60px)/1.1 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; letter-spacing: -3px; margin-bottom: 0; }
+.grid .reading-header h1 { font-size: clamp(36px,4.6vw,64px); line-height: 1.06; letter-spacing: -.06em; margin-bottom: 0; }
 .grid .reading-meta { flex-wrap: wrap; }
 .grid .reading-body { max-width: none; font-size: 16px; color: light-dark(#41403d, #bbb); }
 .grid .reading-body h2 { color: light-dark(#1c1b19, #eee); font: 500 23px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; letter-spacing: -1px; }
-.grid .case-header h1 { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: clamp(44px,8vw,110px); }
+.grid .case-header h1 { font-size: clamp(48px,7vw,104px); letter-spacing: -.07em; }
 .grid .case-study>.art { border: 1px solid light-dark(#d3d2ce, #333); background-image: radial-gradient(light-dark(#d3d2ce, #333) 1px,transparent 1px); background-size: 18px 18px; }
 .grid .case-body section { border-top: 1px solid light-dark(#d3d2ce, #333); padding-top: 25px; }
 .grid .case-body section p,.grid .case-body ul { color: light-dark(#53524e, #aaa); }
@@ -169,8 +168,7 @@ img,svg { max-width: 100%; display: block; }
  .case-body section{ grid-template-columns: 1fr; gap: 12px; }
  .case-body section p,.case-body ul { font-size: 15px; }
  .grid .journal,.grid .case-study { padding: 0; margin-inline: 22px; }
- .grid .journal-header { padding-left: 20px; }
- .grid .journal-header h1 { font-size: 41px; letter-spacing: -3px; }
+ .grid .journal-header h1 { font-size: 44px; }
  .grid .reading-page { border: 0; padding: 0; margin: 35px 22px 60px; }
  .grid .reading-header h1 { font-size: 40px; }
 }
@@ -191,6 +189,10 @@ img,svg { max-width: 100%; display: block; }
 :root[data-theme="dark"] .art-poster-dark { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .art-poster-light { display: none; } :root:not([data-theme]) .art-poster-dark { display: block; } }
 @media (prefers-reduced-motion: no-preference) { .art-canvas { transition: opacity 400ms ease; } }
+/* The hero panel runs the same field behind the portrait; its CSS dots stay until then. */
+.portrait-art { position: relative; background-color: light-dark(#faf9f6, #080808); }
+.portrait-art > .system-coordinates,.portrait-art > .portrait-sticker { position: relative; z-index: 1; }
+.portrait-art[data-gpu] { background-image: none; }
 .grid .case-study > .grid-artwork { min-height: 440px; border: 1px solid light-dark(#d3d2ce, #333); }
 .grid .case-study .grid-art-caption { font-size: 11px; bottom: 19px; left: 24px; right: 24px; }
 @media(max-width:700px) {

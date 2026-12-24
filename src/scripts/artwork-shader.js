@@ -2,9 +2,9 @@
 // scripts/render-artwork-posters.mjs, which renders the still posters.
 // Field space: y up, the card's height spans -1..1, x scales with the width.
 
-export const scenes = { 'oore-build': 0, chek: 1, matty: 2, tagflow: 3, gpuicn: 4, anpec: 5 };
+export const scenes = { 'oore-build': 0, chek: 1, matty: 2, tagflow: 3, gpuicn: 4, anpec: 5, hero: 7 };
 // The moment each poster shows. The live field starts here, so the swap is seamless.
-export const posterTimes = [3.3, 0.8, 1.0, 3.5, 1.7, 1.7, 0];
+export const posterTimes = [3.3, 0.8, 1.0, 3.5, 1.7, 1.7, 0, 0];
 
 export const shader = /* wgsl */`
 struct U { ink: vec4f, paper: vec4f, res: vec2f, mouse: vec2f, time: f32, hover: f32, scene: f32, cell: f32 };
@@ -258,6 +258,13 @@ fn anpec(p: vec2f, t: f32) -> f32 {
   return v;
 }
 
+// The hero panel: slow rings spread from behind the portrait.
+fn hero(p: vec2f, t: f32) -> f32 {
+  let r = length((p - vec2f(0.0, 0.06)) * vec2f(1.0, 1.1));
+  let wave = 0.5 + 0.5 * sin(r * 6.5 - t * 0.8 + noise(p * 1.5 + t * 0.05) * 1.5);
+  return smoothstep(0.55, 1.0, wave) * 0.3 * (1.0 - smoothstep(0.6, 1.9, r));
+}
+
 fn drift(p: vec2f, t: f32) -> f32 {
   return smoothstep(0.55, 0.85, noise(p * 2.2 + vec2f(t * 0.25, -t * 0.15))) * 0.6;
 }
@@ -270,6 +277,7 @@ fn field(p: vec2f, t: f32) -> f32 {
   if (s == 3) { return tagflow(p, t); }
   if (s == 4) { return gpuicn(p, t); }
   if (s == 5) { return anpec(p, t); }
+  if (s == 7) { return hero(p, t); }
   return drift(p, t);
 }
 
