@@ -138,7 +138,9 @@ for (const [saved, dark, blocked, expected] of [[null, false, false, 'light'], [
   system.change();
   assert.equal(root.dataset.theme, next, 'Explicit choice overrides system changes');
 }
-assert.deepEqual([...home.matchAll(/data-artwork="([^"]+)"/g)].map(m => m[1]), work.map(p => p.slug), 'Project artwork order matches published content');
+assert.deepEqual([...home.matchAll(/data-artwork="([^"]+)"/g)].map(m => m[1]).filter(kind => kind !== 'hero'), work.map(p => p.slug), 'Project artwork order matches published content');
+// Every card needs its still poster for browsers without WebGPU (scripts/render-artwork-posters.mjs).
+for (const project of work) for (const theme of ['light', 'dark']) assert.ok(fs.existsSync(path.join(root, 'artwork', `${project.slug}-${theme}.webp`)), `${project.slug}: ${theme} artwork poster`);
 // Verify loops stop offscreen and while the tab is hidden, then resume together.
 {
   let intersect, visibilityChange;

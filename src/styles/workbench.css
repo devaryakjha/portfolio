@@ -26,16 +26,10 @@
 .bench-weekdays { display:grid; grid-template-rows:repeat(7,1fr); align-items:center; gap:3px; font:10px system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:light-dark(#61615c,#aaa); }
 .bench-weekdays>span:nth-child(2) { grid-row:3; } .bench-weekdays>span:nth-child(3) { grid-row:5; }
 .bench-calendar { gap:3px; }
-.bench-calendar>:is(span,button) { border-radius:2px; box-shadow:inset 0 0 0 1px light-dark(#00000008,#ffffff08); }
-.bench-calendar>:is(span,button):hover { outline:1px solid light-dark(#494945,#bbb); outline-offset:1px; }
-.bench-history [data-level="0"] { background:light-dark(#eeede9,#1d1d1d); }
-.bench-history [data-level="1"] { background:light-dark(#cbc9c3,#383838); }
-.bench-history [data-level="2"] { background:light-dark(#a29f98,#626262); }
-.bench-history [data-level="3"] { background:light-dark(#727068,#959595); }
-.bench-history [data-level="4"] { background:light-dark(#383732,#d0d0d0); }
+.bench-calendar>:is(span,button):hover { outline:1px solid light-dark(#494945,#bbb); outline-offset:1px; border-radius:50%; }
 .bench-legend { margin:10px 0 0; justify-content:flex-end; font:10px system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:light-dark(#61615c,#aaa); }
 .bench-scale { gap:3px; } .bench-scale>span:first-child { margin-right:4px; } .bench-scale>span:last-child { margin-left:4px; }
-.bench-scale i { width:10px; height:10px; border-radius:2px; }
+.bench-scale i { width:10px; height:10px; }
 .bench-range { white-space:nowrap; }
 @media(max-width:360px) { .bench-history>.bench-label { font-size:10px; } }
 @media(max-width:850px) { .bench-chart,.bench-legend { margin-inline:auto; } }
@@ -58,3 +52,11 @@
 .bench-release-tag,.bench-releases time { font:11px ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; color:light-dark(#62615d,#999); white-space:nowrap; }
 @media(hover:hover) { .bench-releases a:hover .bench-release-name { text-decoration:underline; text-underline-offset:4px; } }
 @media(max-width:400px) { .bench-releases a { gap:12px; } }
+
+/* The calendar is a halftone like the project cards: busier days are bigger dots. */
+.bench-history [data-level] { --dot: light-dark(#292825, #ddd); background: radial-gradient(circle closest-side, var(--dot) calc(var(--r) - .5px), transparent var(--r)); }
+.bench-history [data-level="0"] { --r: 16%; --dot: light-dark(#c1c0bc, #3a3a3a); }
+.bench-history [data-level="1"] { --r: 42%; }
+.bench-history [data-level="2"] { --r: 62%; }
+.bench-history [data-level="3"] { --r: 80%; }
+.bench-history [data-level="4"] { --r: 100%; }
