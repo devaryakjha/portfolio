@@ -183,7 +183,7 @@ img,svg { max-width: 100%; display: block; }
 .art-poster,.art-canvas { position: absolute; top: 0; left: 50%; height: 100%; transform: translateX(-50%); pointer-events: none; }
 .art-poster { width: auto; max-width: none; }
 .art-canvas { width: 100%; opacity: 0; }
-.grid-artwork[data-gpu] .art-canvas { opacity: 1; }
+[data-gpu] > .art-canvas { opacity: 1; }
 .grid-artwork[data-gpu] .art-poster { visibility: hidden; }
 .art-poster-dark,:root[data-theme="dark"] .art-poster-light { display: none; }
 :root[data-theme="dark"] .art-poster-dark { display: block; }
